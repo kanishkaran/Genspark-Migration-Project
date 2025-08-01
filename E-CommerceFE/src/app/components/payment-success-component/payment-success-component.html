@@ -1,0 +1,24 @@
+<div class="container py-4">
+  <h2>PayPal Order Confirmation</h2>
+
+  <div *ngIf="isLoading" class="text-muted">Processing payment...</div>
+
+  <div *ngIf="orderDetails">
+    <p><strong>Order ID:</strong> {{ orderDetails.id }}</p>
+    <p><strong>Status:</strong> {{ orderDetails.status }}</p>
+    <p><strong>Payer Name:</strong> {{ orderDetails.payer.name.given_name }} {{ orderDetails.payer.name.surname }}</p>
+    <p><strong>Email:</strong> {{ orderDetails.payer.email_address }}</p>
+    <p><strong>Country:</strong> {{ orderDetails.payer.address.country_code }}</p>
+
+    <div *ngIf="orderDetails.purchase_units?.[0]?.payments?.captures?.[0] as capture">
+      <p><strong>Transaction ID:</strong> {{ capture.id }}</p>
+      <p><strong>Amount:</strong> {{ capture.amount.currency_code }} {{ capture.amount.value }}</p>
+      <p><strong>Fee:</strong> {{ capture.seller_receivable_breakdown.paypal_fee.value }}</p>
+      <p><strong>Net:</strong> {{ capture.seller_receivable_breakdown.net_amount.value }}</p>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading && !orderDetails" class="text-danger">
+    Failed to capture PayPal order.
+  </div>
+</div>

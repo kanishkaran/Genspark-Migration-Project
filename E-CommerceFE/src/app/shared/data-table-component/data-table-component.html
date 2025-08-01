@@ -1,0 +1,84 @@
+<div class="table-wrapper border rounded p-3 bg-white shadow-sm">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0">Data Table</h5>
+        @if (showAdd) {
+        <button class="btn btn-sm btn-success" (click)="onAdd()">
+            <i class="bi bi-plus-circle"></i> {{ addLabel }}
+        </button>
+        }
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead class="table-light">
+                <tr>
+                    @for (col of columns; track col.key) {
+                    <th>{{ col.label }}</th>
+                    }
+                    @if (actions.length && showAdd) {
+                    <th>Actions</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @for (row of pagedData; track $index) {
+                <tr>
+                    @for (col of columns; track col.key) {
+                        <td>            
+                           @if (col.type === 'image') {
+                            <img [src]=" 'http://localhost:5259/' + row[col.key]" alt="{{ col.label }}" class="img-thumbnail" style="max-height: 60px;" />
+                            } @else {
+                            {{ row[col.key] }}
+                            }
+                        </td>
+                    }
+                    @if (actions.length && showAdd) {
+                    <td>
+                        <div class="d-flex gap-2">
+                            @for (action of actions; track action.key) {
+                            @if (!action.showIf || action.showIf(row)) {
+                            <button class="btn btn-sm btn-outline-primary" [title]="action.label"
+                                (click)="onActionClick(action.key, row)">
+                                @if (action.icon) {
+                                <i [class]="action.icon"></i>
+                                }
+                                {{ action.label }}
+                            </button>
+                            }
+                            }
+                        </div>
+                    </td>
+                    }
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @if (!pagedData.length) {
+    <div class="text-center text-muted py-3">
+        No data available.
+    </div>
+    }
+
+    @if (totalPages > 1) {
+    <nav class="mt-3">
+        <ul class="pagination justify-content-center">
+            <li class="page-item" [class.disabled]="page === 1">
+                <button class="page-link" (click)="changePage(page - 1)">Previous</button>
+            </li>
+
+            @for (i of paginationArray(); track i) {
+            <li class="page-item" [class.active]="page === i">
+                <button class="page-link" (click)="changePage(i)">{{ i }}</button>
+            </li>
+            }
+
+
+            <li class="page-item" [class.disabled]="page === totalPages">
+                <button class="page-link" (click)="changePage(page + 1)">Next</button>
+            </li>
+        </ul>
+    </nav>
+    }
+</div>

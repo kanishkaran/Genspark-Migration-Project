@@ -1,0 +1,13 @@
+<div class="mb-3 d-flex justify-content-end gap-2">
+  <button class="btn btn-outline-primary" (click)="exportCsv()">
+    <i class="bi bi-download me-1"></i> Export CSV
+  </button>
+  <button class="btn btn-outline-success" (click)="exportExcel()">
+    <i class="bi bi-file-earmark-excel me-1"></i> Export Excel
+  </button>
+</div>
+
+
+<app-data-table [columns]="columns" [data]="newsData" [actions]="actions" [pageSize]="5" [showAdd]="isAdmin"
+  [addLabel]="'Add News'" (actionClicked)="handleAction($event)" (addClicked)="handleAdd()">
+</app-data-table>

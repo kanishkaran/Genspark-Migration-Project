@@ -1,0 +1,122 @@
+<div class="container mt-5 d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+  <div class="card shadow-lg rounded-4" style="max-width: 400px; width: 100%; background: #f8fafc;">
+    <div class="card-body p-4">
+      <h3 class="card-title text-center mb-4 fw-bold text-primary">
+        {{ isLogin ? 'Login' : 'Register' }}
+      </h3>
+      <div class="mb-4 text-center">
+        <button class="btn btn-sm px-4 me-2" [ngClass]="isLogin ? 'btn-primary' : 'btn-outline-primary'"
+          (click)="isLogin = true">Login</button>
+        <button class="btn btn-sm px-4" [ngClass]="!isLogin ? 'btn-primary' : 'btn-outline-primary'"
+          (click)="isLogin = false">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      @if(isLogin) {
+      <form [formGroup]="loginForm" (ngSubmit)="onLoginSubmit()" autocomplete="off">
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Username</label>
+          <div class="input-group">
+            <span class="input-group-text bg-white"><i class="bi bi-envelope"></i></span>
+            <input type="email" class="form-control" placeholder="Enter your email" formControlName="userName" />
+          </div>
+          @if (loginForm.get('userName')?.invalid && loginForm.get('userName')?.touched ) {
+          <div class="text-danger small">
+            Valid email is required.
+          </div>
+          }
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Password</label>
+          <div class="input-group">
+            <span class="input-group-text bg-white"><i class="bi bi-lock"></i></span>
+            <input type="password" class="form-control" placeholder="Enter your password" formControlName="password" />
+          </div>
+          @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
+          <div class="text-danger small">
+            Password is required.
+          </div>
+          }
+        </div>
+        <button type="submit" class="btn btn-primary w-100 mt-3 rounded-pill fw-semibold"
+          [disabled]="loginForm.invalid">Login</button>
+      </form>
+      }
+      @else {
+      <form [formGroup]="registerForm" (ngSubmit)="onRegisterSubmit()" autocomplete="off">
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Username</label>
+          <div class="input-group">
+            <span class="input-group-text bg-white"><i class="bi bi-person"></i></span>
+            <input type="email" class="form-control" placeholder="Enter your email" formControlName="userName" />
+          </div>
+          @if (registerForm.get('userName')?.invalid && registerForm.get('userName')?.touched) {
+          <div class="text-danger small">
+            Valid email is required.
+          </div>
+          }
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Role</label>
+          <div class="input-group">
+            <span class="input-group-text bg-white"><i class="bi bi-person-badge"></i></span>
+            <select class="form-select" formControlName="role">
+              <option value="" disabled>Select role</option>
+              <option value="user">User</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+          @if (registerForm.get('role')?.invalid && registerForm.get('role')?.touched) {
+          <div class="text-danger small">
+            Role is required.
+          </div>
+          }
+        </div>
+        @if (registerForm.get('role')?.value === 'admin') {
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Secret Key</label>
+          <div class="input-group">
+            <span class="input-group-text bg-white"><i class="bi bi-key"></i></span>
+            <input type="text" class="form-control" placeholder="Enter admin secret key" formControlName="secretKey" />
+          </div>
+          @if (registerForm.get('secretKey')?.invalid && registerForm.get('secretKey')?.touched) {
+          <div class="text-danger small">
+            Secret Key is required for admin.
+          </div>
+          }
+        </div>
+        }
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Password</label>
+          <div class="input-group">
+            <span class="input-group-text bg-white"><i class="bi bi-lock"></i></span>
+            <input type="password" class="form-control" placeholder="Create a password" formControlName="password" />
+          </div>
+          @if (registerForm.get('password')?.invalid && registerForm.get('password')?.touched) {
+
+          <div class="text-danger small">
+            Password is required (min 6 chars).
+          </div>
+          }
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Confirm Password</label>
+          <div class="input-group">
+            <span class="input-group-text bg-white"><i class="bi bi-lock-fill"></i></span>
+            <input type="password" class="form-control" placeholder="Confirm your password"
+              formControlName="confirmPassword" />
+          </div>
+          @if (registerForm.get('confirmPassword')?.errors && registerForm.get('confirmPassword')?.touched) {
+          <div class="text-danger small">
+            Passwords do not match.
+          </div>
+          }
+        </div>
+        <button type="submit" class="btn btn-primary w-100 mt-3 rounded-pill fw-semibold"
+          [disabled]="registerForm.invalid">Register</button>
+      </form>
+      }
+
+    </div>
+  </div>
+</div>

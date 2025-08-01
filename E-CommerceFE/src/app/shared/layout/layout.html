@@ -1,0 +1,64 @@
+<div class="div-container ">
+  <div class="div-header d-flex justify-content-between align-items-center">
+    Shopping Online - Get Reward
+
+    <div class="btn btn-outline-light" (click)="logout()">Logout</div>
+  </div>
+
+  <div class="clear"></div>
+
+  <div class="div-topmenu">
+    <ul>
+      <li><a routerLink="/home">Home</a></li>
+      <li><a routerLink="/home/category">Category</a></li>
+      <li><a routerLink="/home/manage-color">Color</a></li>
+      <li><a routerLink="/home/model">Model</a></li>
+      <li><a routerLink="/home/news">News</a></li>
+      <li><a routerLink="/home/products">Products</a></li>
+      <li><a routerLink="/home/contact">Contact Us</a></li>
+      <li><a routerLink="/home/cart">Cart</a></li>
+      <li><a routerLink="/home/orders">Order</a></li>
+    </ul>
+  </div>
+
+  <div class="clear"></div>
+
+  <div class="div-left">
+    <div class="category-title">Category</div>
+    <div class="category-list">
+      <!-- Add category partial or component here -->
+      <!-- <app-category-partial></app-category-partial> -->
+       <ul>
+           @for (category of categoryData; track $index) {
+            
+            <li>
+                <a [routerLink]="'/home/products/'+ category.name">{{ category.name }}</a>
+            </li>
+           }
+       </ul>
+    </div>
+  </div>
+
+  <div class="div-main">
+    <div class="top-breadcrumb">
+      <ul>
+        <li><a routerLink="/home">Home</a><span class="span-breadcrumb">>></span></li>
+        <li><a routerLink="/home/products">Product</a></li>
+      </ul>
+    </div>
+
+    <div class="clear"></div>
+
+    <div class="main-content">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+
+  <div class="clear"></div>
+
+  <div class="div-footer">
+    <p>Copyright © by Chien Vu Hoang. All rights reserved.</p>
+    <p>Email: <a href="mailto:chien.vh@gmail.com">ChienVH</a></p>
+    <p>Facebook: <a href="https://facebook.com/chienvh" target="_blank">https://facebook.com/chienvh</a></p>
+  </div>
+</div>
